@@ -1,0 +1,76 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Product Management System</h1>
+            <p class="hero-subtitle">Manage your e-commerce inventory with ease</p>
+            <div class="hero-buttons">
+                <a asp-controller="Product" asp-action="Index" class="btn btn-primary">View All Products</a>
+                <a asp-controller="Product" asp-action="Create" class="btn btn-secondary">Add New Product</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">➕</div>
+                <h3>Add Products</h3>
+                <p>Easily add new products to your inventory with detailed information</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>View Products</h3>
+                <p>Browse through all your products with a clean, organized interface</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✏️</div>
+                <h3>Update Products</h3>
+                <p>Modify product details anytime to keep information current</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗑️</div>
+                <h3>Delete Products</h3>
+                <p>Remove products from inventory when no longer needed</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Search & Filter</h3>
+                <p>Find products quickly with powerful search and filtering options</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Category Management</h3>
+                <p>Organize products by categories for better management</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>@ViewBag.TotalProducts</h3>
+                <p>Total Products</p>
+            </div>
+            <div class="stat-card">
+                <h3>@ViewBag.TotalCategories</h3>
+                <p>Categories</p>
+            </div>
+            <div class="stat-card">
+                <h3>@ViewBag.TotalStock</h3>
+                <p>Items in Stock</p>
+            </div>
+        </div>
+    </div>
+</section>

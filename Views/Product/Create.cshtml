@@ -1,0 +1,80 @@
+@model MySqlDemo.DTOs.ProductCreateDto
+
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<div class="main-content">
+    <div class="container">
+        <div class="form-container">
+            <h1>Add New Product</h1>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    ✓ @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-error">
+                    ✗ @TempData["Error"]
+                </div>
+            }
+
+            <form asp-action="Create" method="post" class="product-form">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group">
+                    <label asp-for="Name">Product Name *</label>
+                    <input asp-for="Name" class="form-control" placeholder="Enter product name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description">Description *</label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter product description"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Price">Price ($) *</label>
+                        <input asp-for="Price" class="form-control" placeholder="0.00" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Stock">Stock Quantity *</label>
+                        <input asp-for="Stock" class="form-control" placeholder="0" />
+                        <span asp-validation-for="Stock" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Category">Category *</label>
+                    <input asp-for="Category" class="form-control" placeholder="e.g., Electronics, Clothing, Books" />
+                    <span asp-validation-for="Category" class="text-danger"></span>
+                    <small>Common categories: Electronics, Clothing, Books, Home & Garden, Sports, Toys</small>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ImageUrl">Product Image URL</label>
+                    <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                    <small>Enter a valid image URL or leave blank for default image</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                    <a asp-action="Index" class="btn btn-outline">View All Products</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
